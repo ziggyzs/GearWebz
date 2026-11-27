@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0712">
+  <meta name="description" content="GearWebz link checker.">
+  <title>GearWebz</title>
+  <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="window-bar" id="windowBar" aria-label="Window controls">
+    <div class="window-dots">
+      <button class="window-dot close-dot" id="windowClose" aria-label="Close window" title="Close"></button>
+      <button class="window-dot minimize-dot" id="windowMinimize" aria-label="Minimize window" title="Minimize"></button>
+      <button class="window-dot maximize-dot" id="windowMaximize" aria-label="Toggle full screen" title="Toggle full screen"></button>
+    </div>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#scan" aria-label="GearWebz home"><span class="brand-mark gearwebz-mark" aria-hidden="true"></span><span class="brand-copy"><strong>GearWebz</strong></span></a>
+      <div class="lib-row"><span class="lib-title"><i class="hgi hgi-stroke hgi-layout-2-column icon" aria-hidden="true"></i>Your Library</span><button class="create-btn" id="newScanBtn" type="button"><i class="hgi hgi-stroke hgi-plus icon" aria-hidden="true"></i>New scan</button></div>
+      <nav class="pill-tabs" aria-label="Pages">
+        <button class="nav-item active" data-page="home" aria-label="Scan"><i class="hgi hgi-stroke hgi-scan icon" aria-hidden="true"></i></button>
+        <button class="nav-item" data-page="history" aria-label="History"><i class="hgi hgi-stroke hgi-history icon" aria-hidden="true"></i></button>
+      </nav>
+      <div class="lib-label">Recent scans</div>
+      <div class="lib-list" id="sidebarHistory"><div class="lib-empty">Completed scans appear here.</div></div>
+      <div class="side-foot"><button class="foot-btn" id="sideSettings" type="button" aria-label="Scan settings"><i class="hgi hgi-stroke hgi-settings-01 icon" aria-hidden="true"></i></button><span class="foot-note"><i class="hgi hgi-stroke hgi-shield-01 icon" aria-hidden="true"></i>Local checks · no proxy</span></div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <label class="search-box" for="resultSearch">
+          <i class="hgi hgi-stroke hgi-search-01 icon" aria-hidden="true"></i>
+          <input id="resultSearch" type="search" placeholder="Filter results by URL, host or status…" autocomplete="off">
+          <kbd class="search-shortcut">/</kbd>
+        </label>
+        <button class="settings-trigger" id="settingsOpen" type="button">
+          <i class="hgi hgi-stroke hgi-settings-01 icon" aria-hidden="true"></i>
+          <span>Settings</span>
+          <span class="settings-summary" id="settingsSummary">8 · 12s</span>
+        </button>
+      </header>
+
+      <main class="main-content">
+        <section class="page page-active home-page" id="homePage">
+          <div class="home-hero">
+            <h1>Where should we start?</h1>
+          </div>
+          <section class="input-card" aria-labelledby="linksTitle">
+            <div class="input-card-header">
+              <div class="field-title" id="linksTitle">Links <span class="field-hint">Paste or drop a list</span></div>
+              <div class="input-actions">
+                <button class="button button-soft" id="pasteButton"><i class="hgi hgi-stroke hgi-clipboard icon" aria-hidden="true"></i>Paste</button>
+                <button class="button button-soft" id="openFileButton"><i class="hgi hgi-stroke hgi-folder-01 icon" aria-hidden="true"></i>Open file</button>
+                <button class="button button-ghost" id="clearButton">Clear</button>
+                <input type="file" id="fileInput" accept=".txt,.csv,.json,.html,.htm,.log,text/plain,text/csv,application/json,text/html" hidden>
+              </div>
+            </div>
+            <div class="links-editor" id="linksEditor">
+            <div class="drop-zone" id="dropZone">
+              <textarea id="urlInput" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='Put a link here, or paste a list of links…'></textarea>
+              <div class="drop-overlay" id="dropOverlay"><span class="drop-icon"><i class="hgi hgi-stroke hgi-folder-01 icon" aria-hidden="true"></i></span><strong>Drop your link file</strong><span>TXT, CSV, JSON or HTML</span></div>
+            </div>
+            <div class="input-card-footer">
+              <span id="urlCount"><strong>0</strong> links detected</span>
+              <span class="input-footer-right"><span id="inputMeta"></span><button class="text-button" id="sampleButton">Load sample</button><button class="button button-primary" id="scanButton" type="button" title="Enter to scan · Shift+Enter for a new line"><i class="hgi hgi-stroke hgi-scan icon" aria-hidden="true"></i><span>Scan links</span></button></span>
+            </div>
+            </div>
+          </section>
+
+          <p class="home-hint">Press <kbd>Enter</kbd> to scan <span>·</span> use <kbd>Shift + Enter</kbd> to add another line</p>
+        </section>
+
+        <section class="page" id="scanPage">
+          <section class="results-card" id="resultsCard" aria-label="Scan results">
+            <div class="scan-stage" id="scanStage" hidden aria-live="polite">
+              <div class="scan-orbit" aria-hidden="true"><span></span><span></span><span></span><i class="hgi hgi-stroke hgi-link icon"></i></div>
+              <div class="scan-stage-copy"><span class="results-kicker">LIVE CHECK</span><h2 id="scanStageHeading">Checking your links</h2><p id="scanStageCount">0 of 0 links checked</p><div class="scan-stage-track"><span id="scanStageFill"></span></div></div>
+              <span class="scan-stage-sparkle" aria-hidden="true">✦</span>
+            </div>
+            <div class="results-topline" id="resultsTopline" hidden>
+              <div class="results-title-group">
+                <span class="results-kicker">SCAN RESULTS</span>
+                <strong id="resultsHeading">Your results will appear here</strong>
+              </div>
+              <div class="results-actions">
+                <button class="button button-secondary" id="stopButton" type="button" hidden><i class="hgi hgi-stroke hgi-stop icon" aria-hidden="true"></i><span>Stop</span></button>
+                <button class="button button-secondary" id="retryButton" type="button" disabled><i class="hgi hgi-stroke hgi-reload icon" aria-hidden="true"></i><span>Retry broken</span></button>
+                <button class="button button-secondary" id="copyBrokenButton" type="button" disabled><i class="hgi hgi-stroke hgi-copy icon" aria-hidden="true"></i><span>Copy broken</span></button>
+                <button class="button button-secondary" id="exportButton" type="button" disabled><i class="hgi hgi-stroke hgi-download-01 icon" aria-hidden="true"></i><span>Export CSV</span></button>
+              </div>
+              <div class="live-state" id="liveState"><span class="live-lattice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="liveStateText">Ready to scan</span></div>
+            </div>
+            <div class="progress-track" id="progressTrack" aria-label="Scan progress" hidden><div class="progress-fill" id="progressFill"></div></div>
+            <div class="summary-strip" id="summaryStrip">
+<div class="summary-item t-all"><span class="tile-art"><i class="hgi hgi-stroke hgi-pulse-01 icon" aria-hidden="true"></i></span><span class="tile-copy"><span class="summary-label">Checked</span><strong class="summary-value " id="checkedCount">0</strong></span></div>
+<div class="summary-item t-good"><span class="tile-art"><i class="hgi hgi-stroke hgi-check icon" aria-hidden="true"></i></span><span class="tile-copy"><span class="summary-label">Good</span><strong class="summary-value good-text" id="goodCount">0</strong></span></div>
+<div class="summary-item t-thin"><span class="tile-art"><i class="hgi hgi-stroke hgi-shield-01 icon" aria-hidden="true"></i></span><span class="tile-copy"><span class="summary-label">Thin</span><strong class="summary-value thin-text" id="thinCount">0</strong></span></div>
+<div class="summary-item t-broken"><span class="tile-art"><i class="hgi hgi-stroke hgi-cancel-01 icon" aria-hidden="true"></i></span><span class="tile-copy"><span class="summary-label">Broken</span><strong class="summary-value broken-text" id="brokenCount">0</strong></span></div>
+<div class="summary-item t-time summary-duration"><span class="tile-art"><i class="hgi hgi-stroke hgi-history icon" aria-hidden="true"></i></span><span class="tile-copy"><span class="summary-label">Elapsed</span><strong class="summary-value " id="elapsedTime">0.0s</strong></span></div>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+              <div class="empty-art" aria-hidden="true">
+                <span class="empty-orbit orbit-one"></span><span class="empty-orbit orbit-two"></span>
+                <span class="empty-core"><i class="hgi hgi-stroke hgi-link icon" aria-hidden="true"></i></span>
+              </div>
+              <h2>Nothing scanned yet</h2>
+              <p>Good means the page responded. Thin means blocked or challenged.<br class="desktop-break"> Broken means the request failed.</p>
+              <span class="empty-hint">Your scan results will appear here.</span>
+            </div>
+
+            <div class="results-table-wrap" id="tableWrap" hidden>
+              <div class="table-toolbar">
+                <div class="filter-tabs" id="filterTabs" role="group" aria-label="Filter scan results">
+                  <button class="filter-tab selected" data-filter="all">All <span id="allTabCount">0</span></button>
+                  <button class="filter-tab" data-filter="good">Good <span id="goodTabCount">0</span></button>
+                  <button class="filter-tab" data-filter="thin">Thin <span id="thinTabCount">0</span></button>
+                  <button class="filter-tab" data-filter="broken">Broken <span id="brokenTabCount">0</span></button>
+                </div>
+                <div class="table-tools"><span class="table-meta" id="tableMeta">0 links</span><button class="button button-ghost button-compact" id="copyVisibleButton" type="button"><i class="hgi hgi-stroke hgi-copy icon" aria-hidden="true"></i>Copy visible</button></div>
+              </div>
+              <div class="table-scroll">
+                <table class="results-table">
+                  <thead><tr>
+                    <th class="col-number">#</th>
+                    <th><button class="sort-button" data-sort="url">URL <span>↕</span></button></th>
+                    <th class="col-status"><button class="sort-button" data-sort="status">Status <span>↕</span></button></th>
+                    <th class="col-time"><button class="sort-button" data-sort="time">Time <span>↕</span></button></th>
+                    <th class="col-action"></th>
+                  </tr></thead>
+                  <tbody id="resultsBody"></tbody>
+                </table>
+                <div class="no-matches" id="noMatches" hidden>No links match this filter.</div>
+              </div>
+            </div>
+          </section>
+          <footer class="page-footer"><span>Local checks · No proxy</span><span>GearWebz</span></footer>
+        </section>
+
+        <section class="page" id="historyPage">
+          <div class="history-heading"><div><h1><i class="hgi hgi-stroke hgi-history icon" aria-hidden="true"></i>Scan history</h1><p>Previous link audits saved on this device.</p></div><div class="history-heading-actions"><button class="button button-ghost" id="deleteAllHistory"><i class="hgi hgi-stroke hgi-delete-01 icon" aria-hidden="true"></i>Clear history</button><button class="button button-secondary" id="backToScan"><i class="hgi hgi-stroke hgi-scan icon" aria-hidden="true"></i>New scan</button></div></div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>SCAN PREFERENCES</div><h2 id="settingsTitle">Scan settings</h2><p>Adjust speed and skip links you never want scanned.</p></div><button class="icon-button" id="settingsClose" aria-label="Close settings"><i class="hgi hgi-stroke hgi-cancel-01 icon" aria-hidden="true"></i></button></div>
+      <form id="settingsForm">
+        <label class="setting-field"><span><strong>Concurrent threads</strong><small>More threads can speed up large lists.</small></span><input id="threadsInput" type="number" min="1" max="64" value="8"></label>
+        <label class="setting-field"><span><strong>Per-link time limit</strong><small>Move on when a site is slow to answer.</small></span><div class="number-suffix"><input id="timeoutInput" type="number" min="1" max="60" value="1"><span>sec</span></div></label>
+        <label class="blacklist-field" for="blacklistInput"><span><strong>Blacklist</strong><small>One domain or URL path per line. Domains also block subdomains.</small></span><textarea id="blacklistInput" rows="4" placeholder="example.com&#10;https://site.com/noisy/path&#10;*.tracking.example"></textarea><span class="blacklist-help">Blacklisted links are skipped before requests are sent. Use <code>*.example.com</code> for subdomains only.</span></label>
+        <div class="settings-note"><i class="hgi hgi-stroke hgi-shield-01 icon" aria-hidden="true"></i><span>Checks run directly from this computer. A request that exceeds its time limit is marked Thin so a slow site is not called broken.</span></div>
+        <div class="modal-actions"><button class="button button-secondary" type="button" id="settingsCancel">Cancel</button><button class="button button-primary" type="submit">Save settings</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="deleteHistoryModal" hidden>
+    <section class="settings-modal delete-confirm" role="dialog" aria-modal="true" aria-labelledby="deleteHistoryTitle">
+      <div class="modal-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>HISTORY</div><h2 id="deleteHistoryTitle">Clear recent scans?</h2><p id="deleteHistoryMessage">This permanently removes saved scan results from this device. Your links, filters, and scan settings stay as they are.</p></div></div>
+      <div class="modal-actions"><button class="button button-secondary" type="button" data-delete-cancel>Keep scans</button><button class="button button-danger" id="deleteHistoryConfirm" type="button" data-delete-confirm>Clear history</button></div>
+    </section>
+  </div>
+
+  <nav class="tabbar" aria-label="Mobile navigation">
+    <button class="tab-btn active" data-page="home"><i class="hgi hgi-stroke hgi-scan icon" aria-hidden="true"></i><span>Scan</span></button>
+    <button class="tab-btn" data-page="history"><i class="hgi hgi-stroke hgi-history icon" aria-hidden="true"></i><span>History</span></button>
+    <button class="tab-btn" id="tabSettings" type="button"><i class="hgi hgi-stroke hgi-settings-01 icon" aria-hidden="true"></i><span>Settings</span></button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
